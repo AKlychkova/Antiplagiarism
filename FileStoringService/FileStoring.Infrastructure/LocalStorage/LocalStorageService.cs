@@ -28,13 +28,20 @@ public class LocalStorageService : ILocalStorageService
         await stream.CopyToAsync(fileStream);
     }
 
-    public string GetFullPath(string location)
+    public Stream GetFileStream(string location)
     {
         if (!File.Exists(location))
         {
             throw new FileNotFoundException($"File not found at {location}");
         }
-        
-        return Path.GetFullPath(location);
+
+        return new FileStream(
+            location,
+            FileMode.Open,
+            FileAccess.Read,
+            FileShare.Read,
+            bufferSize: 81920,
+            useAsync: true
+        );
     }
 }

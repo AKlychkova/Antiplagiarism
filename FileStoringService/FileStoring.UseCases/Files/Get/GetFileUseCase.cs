@@ -16,7 +16,7 @@ public class GetFileUseCase(
             throw new FileNotFoundException($"File with id {id} not found");
         }
 
-        string fullPath = storageService.GetFullPath(metadata.Location);
-        return new FileDto(metadata.Name, fullPath);
+        Stream content = storageService.GetFileStream(metadata.Location);
+        return new FileDto(metadata.Name, content);
     }
 }

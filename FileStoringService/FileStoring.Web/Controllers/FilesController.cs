@@ -35,8 +35,8 @@ public class FilesController : ControllerBase
     {
         try
         {
-            var metadata = await _getUseCase.InvokeAsync(id);
-            return PhysicalFile(metadata.FullPath, "text/plain", metadata.Name);
+            var file = await _getUseCase.InvokeAsync(id);
+            return File(file.Content, "text/plain", file.Name);
         }
         catch (FileNotFoundException ex)
         {
