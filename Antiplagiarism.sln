@@ -11,6 +11,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FileStoring.Entities", "Fil
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FileStoring.UseCases", "FileStoringService\FileStoring.UseCases\FileStoring.UseCases.csproj", "{46C64C09-E7C3-4D4F-8249-1E1ED3C6AEB8}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FileStoring.Infrastructure", "FileStoringService\FileStoring.Infrastructure\FileStoring.Infrastructure.csproj", "{4331C48B-CE18-46BA-96FC-8BF70A7068F9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FileStoring.Web", "FileStoringService\FileStoring.Web\FileStoring.Web.csproj", "{999C3674-BFD1-487F-A878-BE25E733923A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -25,9 +29,19 @@ Global
 		{46C64C09-E7C3-4D4F-8249-1E1ED3C6AEB8}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{46C64C09-E7C3-4D4F-8249-1E1ED3C6AEB8}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{46C64C09-E7C3-4D4F-8249-1E1ED3C6AEB8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4331C48B-CE18-46BA-96FC-8BF70A7068F9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4331C48B-CE18-46BA-96FC-8BF70A7068F9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4331C48B-CE18-46BA-96FC-8BF70A7068F9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4331C48B-CE18-46BA-96FC-8BF70A7068F9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{999C3674-BFD1-487F-A878-BE25E733923A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{999C3674-BFD1-487F-A878-BE25E733923A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{999C3674-BFD1-487F-A878-BE25E733923A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{999C3674-BFD1-487F-A878-BE25E733923A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{C8AF9958-FE23-4347-B067-4E64E033925F} = {74818573-3EFD-40C9-BD0F-289AB976D750}
 		{46C64C09-E7C3-4D4F-8249-1E1ED3C6AEB8} = {74818573-3EFD-40C9-BD0F-289AB976D750}
+		{4331C48B-CE18-46BA-96FC-8BF70A7068F9} = {74818573-3EFD-40C9-BD0F-289AB976D750}
+		{999C3674-BFD1-487F-A878-BE25E733923A} = {74818573-3EFD-40C9-BD0F-289AB976D750}
 	EndGlobalSection
 EndGlobal
