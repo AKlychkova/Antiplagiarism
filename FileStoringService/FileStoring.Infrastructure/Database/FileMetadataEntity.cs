@@ -14,8 +14,4 @@ public sealed class FileMetadataEntity
     [Required]
     [MaxLength(500)]
     public string Location { get; set; } = string.Empty;
-    
-    [Required]
-    [MaxLength(64)]
-    public string Hash { get; set; } = string.Empty;
 }

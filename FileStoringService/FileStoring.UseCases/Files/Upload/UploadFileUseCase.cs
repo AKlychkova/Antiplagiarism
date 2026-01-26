@@ -1,35 +1,33 @@
 using FileStoring.Entities;
-using FileStoring.UseCases.Hash;
 
 namespace FileStoring.UseCases.Files.Upload;
 
 public sealed class UploadFileUseCase(
     IFileMetadataRepository metadataRepository,
-    ILocalStorageService storageService,
-    IHashService hashService) : IUploadFileUseCase
+    ILocalStorageService storageService) : IUploadFileUseCase
 {
     public async Task<Guid> InvokeAsync(string name, Stream content)
     {
-        string hash = await hashService.ComputeHashAsync(content);
-        FileMetadata? existing = await metadataRepository.GetByHashAsync(hash);
-
-        if (existing != null)
-        {
-            return existing.Id;
-        }
-
-        string location = GenerateLocation(hash);
+        string location = GenerateLocation();
 
         content.Position = 0;
         await storageService.SaveFileAsync(location, content);
 
-        var metadata = new FileMetadata(name, location, hash);
+        var metadata = new FileMetadata(name, location);
         FileMetadata saved = await metadataRepository.AddAsync(metadata);
         return saved.Id;
     }
 
-    private string GenerateLocation(string hash)
+    private string GenerateLocation()
     {
-        return Path.Combine(hash[..8], hash[8..16] + ".txt");
+        var now = DateTime.UtcNow;
+
+        return Path.Combine(
+            "storage",
+            now.Year.ToString(),
+            now.Month.ToString("D2"),
+            now.Day.ToString("D2"),
+            Path.GetRandomFileName() + ".txt"
+        );
     }
 }

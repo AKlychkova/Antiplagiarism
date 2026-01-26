@@ -28,11 +28,6 @@ namespace FileStoring.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<string>("Hash")
-                        .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("character varying(64)");
-
                     b.Property<string>("Location")
                         .IsRequired()
                         .HasMaxLength(500)
@@ -44,9 +39,6 @@ namespace FileStoring.Infrastructure.Migrations
                         .HasColumnType("character varying(255)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("Hash")
-                        .IsUnique();
 
                     b.ToTable("Files");
                 });

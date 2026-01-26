@@ -14,14 +14,6 @@ public class FileMetadataRepository: IFileMetadataRepository
     {
         _dbContext = dbContext;
     }
-    
-    public async Task<FileMetadata?> GetByHashAsync(string hash)
-    {
-        var entity = await _dbContext.Files
-            .FirstOrDefaultAsync(f => f.Hash == hash);
-
-        return entity?.ToDomain();
-    }
 
     public async Task<FileMetadata?> GetByIdAsync(Guid id)
     {
@@ -36,8 +28,7 @@ public class FileMetadataRepository: IFileMetadataRepository
         var entity = new FileMetadataEntity
         {
             Name = metadata.Name,
-            Location = metadata.Location,
-            Hash = metadata.Hash,
+            Location = metadata.Location
         };
         
         await _dbContext.Files.AddAsync(entity);
