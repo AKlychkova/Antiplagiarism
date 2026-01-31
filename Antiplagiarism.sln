@@ -25,6 +25,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FileAnalysis.Infrastructure
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FileAnalysis.Web", "FileAnalysisService\FileAnalysis.Web\FileAnalysis.Web.csproj", "{6D637C36-24B7-413D-B067-ACC708E491AE}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApiGateway", "ApiGateway\ApiGateway.csproj", "{285D9DD9-622F-47FD-88E7-5E27FC1BAC0A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -63,6 +65,10 @@ Global
 		{6D637C36-24B7-413D-B067-ACC708E491AE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6D637C36-24B7-413D-B067-ACC708E491AE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6D637C36-24B7-413D-B067-ACC708E491AE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{285D9DD9-622F-47FD-88E7-5E27FC1BAC0A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{285D9DD9-622F-47FD-88E7-5E27FC1BAC0A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{285D9DD9-622F-47FD-88E7-5E27FC1BAC0A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{285D9DD9-622F-47FD-88E7-5E27FC1BAC0A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{C8AF9958-FE23-4347-B067-4E64E033925F} = {74818573-3EFD-40C9-BD0F-289AB976D750}

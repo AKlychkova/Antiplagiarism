@@ -20,7 +20,7 @@ services:
       context: .
       dockerfile: FileStoringService/Dockerfile
     ports:
-      - "8080:8080"
+      - "8082:8080"
     depends_on:
       storing-postgres:
         condition: service_healthy
@@ -56,4 +56,16 @@ services:
     environment:
       CONNECTIONSTRINGS__PostgreSQL: Host=analysis-postgres;Database=file-analysis-db;Username=file-analysis-db;Password=file-analysis-db-pass
       FILESTORINGSERVER__URL: http://file-storing-service:8080
+      ASPNETCORE_ENVIRONMENT: Development
+  
+  gateway:
+    build:
+      context: .
+      dockerfile: ApiGateway/Dockerfile
+    ports:
+      - 8080:8080
+    depends_on:
+      - file-storing-service
+      - file-analysis-service
+    environment:
       ASPNETCORE_ENVIRONMENT: Development
