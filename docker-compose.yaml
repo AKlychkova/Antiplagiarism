@@ -1,7 +1,7 @@
 ﻿version: '3'
 
 services:
-  postgres:
+  storing-postgres:
     image: postgres:13
     ports:
       - "5432:5432"
@@ -18,12 +18,42 @@ services:
   file-storing-service:
     build:
       context: .
-      dockerfile: FileStoringService.Dockerfile
+      dockerfile: FileStoringService/Dockerfile
     ports:
       - "8080:8080"
     depends_on:
-      postgres:
+      storing-postgres:
         condition: service_healthy
     environment:
-      CONNECTIONSTRINGS__PostgreSQL: Host=postgres;Database=file-storing-db;Username=file-storing-db;Password=file-storing-db-pass
+      CONNECTIONSTRINGS__PostgreSQL: Host=storing-postgres;Database=file-storing-db;Username=file-storing-db;Password=file-storing-db-pass
+      ASPNETCORE_ENVIRONMENT: Development
+      
+  analysis-postgres:
+    image: postgres:13
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_PASSWORD: file-analysis-db-pass
+      POSTGRES_DB: file-analysis-db
+      POSTGRES_USER: file-analysis-db
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -h localhost -U file-analysis-db -d file-analysis-db" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      
+  file-analysis-service:
+    build:
+      context: .
+      dockerfile: FileAnalysisService/Dockerfile
+    ports:
+      - "8081:8080"
+    depends_on:
+      analysis-postgres:
+        condition: service_healthy
+      file-storing-service:
+        condition: service_started
+    environment:
+      CONNECTIONSTRINGS__PostgreSQL: Host=analysis-postgres;Database=file-analysis-db;Username=file-analysis-db;Password=file-analysis-db-pass
+      FILESTORINGSERVER__URL: http://file-storing-service:8080
       ASPNETCORE_ENVIRONMENT: Development
