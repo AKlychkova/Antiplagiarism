@@ -5,13 +5,13 @@ namespace FileStoring.Infrastructure.Database;
 
 public sealed class FileMetadataEntity
 {
-    public Guid Id { get; set; } = Guid.NewGuid();
+    public Guid Id { get; init; } = Guid.NewGuid();
     
     [Required]
     [MaxLength(255)]
-    public string Name { get; set; } = string.Empty;
+    public string Name { get; init; } = string.Empty;
     
     [Required]
     [MaxLength(500)]
-    public string Location { get; set; } = string.Empty;
+    public string Location { get; init; } = string.Empty;
 }
