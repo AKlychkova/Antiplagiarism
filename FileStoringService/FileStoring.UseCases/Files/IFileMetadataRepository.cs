@@ -7,4 +7,5 @@ public interface IFileMetadataRepository
     Task<FileMetadata?> GetByIdAsync(Guid id);
 
     Task<FileMetadata> AddAsync(FileMetadata metadata);
+    Task<string?> GetNameByIdAsync(Guid id);
 }

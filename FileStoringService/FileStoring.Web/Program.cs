@@ -13,11 +13,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
-app.Use(async (ctx, next) =>
-{
-    Console.WriteLine($"REQUEST => {ctx.Request.Method} {ctx.Request.Path}");
-    await next();
-});
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {

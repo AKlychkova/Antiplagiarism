@@ -23,6 +23,16 @@ public class FileMetadataRepository: IFileMetadataRepository
         return entity?.ToDomain();
     }
 
+    public async Task<string?> GetNameByIdAsync(Guid fileId)
+    {
+        string? name = await _dbContext.Files
+            .Where(f => f.Id == fileId)
+            .Select(f => f.Name)
+            .FirstOrDefaultAsync();
+
+        return name;
+    }
+
     public async Task<FileMetadata> AddAsync(FileMetadata metadata)
     {
         var entity = new FileMetadataEntity

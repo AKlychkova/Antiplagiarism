@@ -1,4 +1,5 @@
 using FileStoring.UseCases.Files.Get;
+using FileStoring.UseCases.Files.GetName;
 using FileStoring.UseCases.Files.Upload;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -10,6 +11,7 @@ public static class ServiceCollectionExtensions
     {
         services.AddScoped<IUploadFileUseCase, UploadFileUseCase>();
         services.AddScoped<IGetFileUseCase, GetFileUseCase>();
+        services.AddScoped<IGetFileNameUseCase, GetFileNameUseCase>();
 
         return services;
     }
