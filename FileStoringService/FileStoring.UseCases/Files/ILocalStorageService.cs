@@ -1,7 +1,9 @@
+using FileStoring.Entities;
+
 namespace FileStoring.UseCases.Files;
 
 public interface ILocalStorageService
 {
-    Task SaveFileAsync(string location, Stream stream);
-    Stream GetFileStream(string location);
+    Task SaveFileAsync(StoragePath location, Stream stream);
+    Stream GetFileStream(StoragePath location);
 }

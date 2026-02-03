@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
@@ -17,7 +18,7 @@ namespace FileStoring.Infrastructure.Migrations
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
                     Name = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
-                    Location = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: false)
+                    Location = table.Column<List<string>>(type: "text[]", nullable: false)
                 },
                 constraints: table =>
                 {

@@ -6,9 +6,12 @@ public sealed class UploadFileUseCase(
     IFileMetadataRepository metadataRepository,
     ILocalStorageService storageService) : IUploadFileUseCase
 {
+    private const string RootDirectory = "storage";
+    private const string TextFileFormat = ".txt";
+    
     public async Task<Guid> InvokeAsync(string name, Stream content)
     {
-        string location = GenerateLocation();
+        var location = GenerateLocation();
 
         content.Position = 0;
         await storageService.SaveFileAsync(location, content);
@@ -18,16 +21,16 @@ public sealed class UploadFileUseCase(
         return saved.Id;
     }
 
-    private string GenerateLocation()
+    private static StoragePath GenerateLocation()
     {
         var now = DateTime.UtcNow;
 
-        return Path.Combine(
-            "storage",
+        return new StoragePath(
+            RootDirectory,
             now.Year.ToString(),
             now.Month.ToString("D2"),
             now.Day.ToString("D2"),
-            Path.GetRandomFileName() + ".txt"
+            Path.GetRandomFileName() + TextFileFormat
         );
     }
 }

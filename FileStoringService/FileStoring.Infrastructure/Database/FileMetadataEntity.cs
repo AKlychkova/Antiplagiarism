@@ -12,6 +12,5 @@ public sealed class FileMetadataEntity
     public string Name { get; init; } = string.Empty;
     
     [Required]
-    [MaxLength(500)]
-    public string Location { get; init; } = string.Empty;
+    public List<string> Location { get; init; } = new();
 }

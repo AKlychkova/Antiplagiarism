@@ -38,7 +38,7 @@ public class FileMetadataRepository: IFileMetadataRepository
         var entity = new FileMetadataEntity
         {
             Name = metadata.Name,
-            Location = metadata.Location
+            Location = metadata.Location.Segments.ToList()
         };
         
         await _dbContext.Files.AddAsync(entity);
