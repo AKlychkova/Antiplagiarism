@@ -7,15 +7,20 @@ public class AnalysisReport
 
     public bool IsPlagiarised { get; }
 
-    public string FileHash { get; }
+    public Hash FileHash { get; }
 
     public AnalysisReport(
         Guid fileId,
         FileStatistics statistics,
         bool isPlagiarised,
-        string fileHash
+        Hash fileHash
     )
     {
+        if (fileId == Guid.Empty)
+        {
+            throw new ArgumentException("FileId cannot be empty", nameof(fileId));
+        }
+
         FileId = fileId;
         Statistics = statistics;
         IsPlagiarised = isPlagiarised;

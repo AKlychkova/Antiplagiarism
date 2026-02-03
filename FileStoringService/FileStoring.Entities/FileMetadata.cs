@@ -16,10 +16,10 @@ public class FileMetadata
         Location = location;
     }
 
-    public FileMetadata(string name, string location)
-    {
-        Id = Guid.Empty;
-        Name = name;
-        Location = location;
-    }
+    public FileMetadata(string name, string location) : this
+    (
+        Guid.Empty,
+        name,
+        location
+    ) { }
 }

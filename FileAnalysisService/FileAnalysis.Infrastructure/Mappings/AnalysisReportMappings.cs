@@ -23,6 +23,6 @@ public static class AnalysisReportMappings
         WordCount = report.Statistics.WordCount,
         ParagraphCount = report.Statistics.ParagraphCount,
         IsPlagiarised = report.IsPlagiarised,
-        FileHash = report.FileHash
+        FileHash = (string)report.FileHash
     };
 }

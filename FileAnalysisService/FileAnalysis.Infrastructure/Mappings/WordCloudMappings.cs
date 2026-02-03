@@ -7,12 +7,12 @@ public static class WordCloudMappings
 {
     public static WordCloud ToDomain(this WordCloudEntity cloudEntity) => new(
         fileId: cloudEntity.FileId,
-        location: cloudEntity.Location
+        location: new StoragePath(cloudEntity.Location)
     );
 
     public static WordCloudEntity ToEntity(this WordCloud cloud) => new WordCloudEntity
     {
         FileId = cloud.FileId,
-        Location = cloud.Location
+        Location = cloud.Location.Segments.ToList()
     };
 }

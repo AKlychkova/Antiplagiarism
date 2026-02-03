@@ -1,6 +1,6 @@
 namespace FileAnalysis.Entities;
 
-public record FileStatistics(
+public sealed record FileStatistics(
     ulong ParagraphCount,
     ulong WordCount, 
     ulong CharacterCount

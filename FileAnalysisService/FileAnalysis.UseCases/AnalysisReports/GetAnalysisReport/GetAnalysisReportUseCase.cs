@@ -3,7 +3,7 @@ using FileAnalysis.UseCases.AnalysisReports.Plagiarism;
 using FileAnalysis.UseCases.AnalysisReports.Statistics;
 using FileAnalysis.UseCases.DTOs;
 using FileAnalysis.UseCases.Files;
-using FileAnalysis.UseCases.Hash;
+using FileAnalysis.UseCases.Hashes;
 
 namespace FileAnalysis.UseCases.AnalysisReports.GetAnalysisReport;
 
@@ -35,7 +35,7 @@ public class GetAnalysisReportUseCase(
     {
         using FileDto file = await storingServiceConnector.GetFileAsync(fileId);
 
-        string hash = await hashService.ComputeHashAsync(file.Content);
+        Hash hash = await hashService.ComputeHashAsync(file.Content);
         bool isPlagiarised = await plagiarismChecker.CheckAsync(hash);
         FileStatistics stats = await statisticsCalculator.CalculateAsync(file.Content);
 

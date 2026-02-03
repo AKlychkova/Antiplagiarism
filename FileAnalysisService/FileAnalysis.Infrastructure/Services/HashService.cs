@@ -1,11 +1,12 @@
 using System.Security.Cryptography;
-using FileAnalysis.UseCases.Hash;
+using FileAnalysis.Entities;
+using FileAnalysis.UseCases.Hashes;
 
-namespace FileAnalysis.Infrastructure.Hash;
+namespace FileAnalysis.Infrastructure.Services;
 
 public class HashService : IHashService
 {
-    public async Task<string> ComputeHashAsync(Stream stream)
+    public async Task<Hash> ComputeHashAsync(Stream stream)
     {
         stream.Position = 0;
         using var sha256 = SHA256.Create();

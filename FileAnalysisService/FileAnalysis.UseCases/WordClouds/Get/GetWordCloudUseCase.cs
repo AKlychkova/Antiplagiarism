@@ -11,6 +11,9 @@ public class GetWordCloudUseCase(
     IWordCloudApiConnector wordCloudConnector,
     IFileStoringServiceConnector fileStoringConnector) : IGetWordCloudUseCase
 {
+    private const string RootDirectory = "WordClouds";
+    private const string ImageFormat = ".png";
+    
     public async Task<Stream> InvokeAsync(Guid fileId)
     {
         WordCloud? existed = await repository.GetByFileIdAsync(fileId);
@@ -33,21 +36,21 @@ public class GetWordCloudUseCase(
 
     private async Task SaveCloudAsync(Guid fileId, Stream wordCloudStream)
     {
-        string location = GenerateLocation(fileId);
+        StoragePath location = GenerateLocation(fileId);
         await storageService.SaveFileAsync(location, wordCloudStream);
         await repository.AddAsync(new WordCloud(fileId, location));
     } 
 
-    private string GenerateLocation(Guid fileId)
+    private StoragePath GenerateLocation(Guid fileId)
     {
         var now = DateTime.UtcNow;
 
-        return Path.Combine(
-            "wordClouds",
+        return new StoragePath(
+            RootDirectory,
             now.Year.ToString(),
             now.Month.ToString("D2"),
             now.Day.ToString("D2"),
-            fileId + ".png"
+            fileId + ImageFormat
         );
     }
 }

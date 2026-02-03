@@ -8,6 +8,5 @@ public sealed class WordCloudEntity
     public Guid FileId { get; init; }
     
     [Required]
-    [MaxLength(500)]
-    public string Location { get; init; } = string.Empty;
+    public List<string> Location { get; init; } = new();
 }

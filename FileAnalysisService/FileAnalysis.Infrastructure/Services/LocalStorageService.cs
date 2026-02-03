@@ -1,19 +1,22 @@
+using FileAnalysis.Entities;
 using FileStoring.UseCases.Files;
 
-namespace FileAnalysis.Infrastructure.LocalStorage;
+namespace FileAnalysis.Infrastructure.Services;
 
 public class LocalStorageService: ILocalStorageService
 {
-    public async Task SaveFileAsync(string location, Stream stream)
+    public async Task SaveFileAsync(StoragePath location, Stream stream)
     {
-        var directory = Path.GetDirectoryName(location);
+        string locationStr = Path.Combine(location.Segments.ToArray());
+        
+        var directory = Path.GetDirectoryName(locationStr);
         if (!string.IsNullOrEmpty(directory))
         {
             Directory.CreateDirectory(directory);
         }
 
         await using var fileStream = new FileStream(
-            location,
+            locationStr,
             FileMode.Create,
             FileAccess.Write,
             FileShare.None,
@@ -24,15 +27,16 @@ public class LocalStorageService: ILocalStorageService
         await stream.CopyToAsync(fileStream);
     }
 
-    public Stream GetFileStream(string location)
+    public Stream GetFileStream(StoragePath location)
     {
-        if (!File.Exists(location))
+        string locationStr = Path.Combine(location.Segments.ToArray());
+        if (!File.Exists(locationStr))
         {
             throw new FileNotFoundException($"File not found at {location}");
         }
 
         return new FileStream(
-            location,
+            locationStr,
             FileMode.Open,
             FileAccess.Read,
             FileShare.Read,

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
@@ -6,7 +7,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace FileAnalysis.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialMigration : Migration
+    public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -32,7 +33,7 @@ namespace FileAnalysis.Infrastructure.Migrations
                 columns: table => new
                 {
                     FileId = table.Column<Guid>(type: "uuid", nullable: false),
-                    Location = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: false)
+                    Location = table.Column<List<string>>(type: "text[]", nullable: false)
                 },
                 constraints: table =>
                 {

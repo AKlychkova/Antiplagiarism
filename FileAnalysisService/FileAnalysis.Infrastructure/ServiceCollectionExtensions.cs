@@ -1,11 +1,10 @@
 using FileAnalysis.Infrastructure.Connectors;
 using FileAnalysis.Infrastructure.Database;
-using FileAnalysis.Infrastructure.Hash;
-using FileAnalysis.Infrastructure.LocalStorage;
 using FileAnalysis.Infrastructure.Repositories;
+using FileAnalysis.Infrastructure.Services;
 using FileAnalysis.UseCases.AnalysisReports;
 using FileAnalysis.UseCases.Files;
-using FileAnalysis.UseCases.Hash;
+using FileAnalysis.UseCases.Hashes;
 using FileAnalysis.UseCases.WordClouds;
 using FileStoring.UseCases.Files;
 using Microsoft.EntityFrameworkCore;
@@ -17,7 +16,6 @@ namespace FileAnalysis.Infrastructure;
 public static class ServiceCollectionExtensions
 {
     private const string FileStoringServerUrlPath = "FileStoringServer:Url";
-    private const string WordCloudApiUrlPath = "WordCloudApi:Url";
     
     public static IServiceCollection AddInfrastructure(this IServiceCollection services)
     {
