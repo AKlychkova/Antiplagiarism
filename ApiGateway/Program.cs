@@ -4,7 +4,7 @@ builder.Services
     .AddHttpClient("yarp")
     .ConfigureHttpClient(c =>
     {
-        c.Timeout = TimeSpan.FromSeconds(2);
+        c.Timeout = TimeSpan.FromSeconds(15);
     });
 builder.Services
     .AddReverseProxy()
