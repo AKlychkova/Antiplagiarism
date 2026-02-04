@@ -13,7 +13,7 @@ public static class AnalysisReportMappings
             CharacterCount: reportEntity.CharacterCount
         ),
         isPlagiarised: reportEntity.IsPlagiarised,
-        fileHash: reportEntity.FileHash
+        fileHash: new Hash(reportEntity.FileHash)
     );
 
     public static AnalysisReportEntity ToEntity(this AnalysisReport report) => new AnalysisReportEntity

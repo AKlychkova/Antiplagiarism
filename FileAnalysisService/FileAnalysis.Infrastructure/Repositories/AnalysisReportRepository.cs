@@ -26,7 +26,7 @@ public class AnalysisReportRepository: IAnalysisReportRepository
     public async Task<AnalysisReport?> GetByFileHashAsync(Hash fileHash)
     {
         var entity = await _dbContext.AnalysisReports
-            .FirstOrDefaultAsync(x => x.FileHash == fileHash.Value);
+            .FirstOrDefaultAsync(x => fileHash == x.FileHash);
 
         return entity?.ToDomain();
     }

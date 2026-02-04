@@ -11,6 +11,6 @@ public class HashService : IHashService
         stream.Position = 0;
         using var sha256 = SHA256.Create();
         var hash = await sha256.ComputeHashAsync(stream);
-        return Convert.ToHexString(hash).ToLowerInvariant();
+        return new Hash(hash);
     }
 }
