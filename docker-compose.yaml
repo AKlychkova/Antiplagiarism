@@ -9,6 +9,8 @@ services:
       POSTGRES_PASSWORD: file-storing-db-pass
       POSTGRES_DB: file-storing-db
       POSTGRES_USER: file-storing-db
+    volumes:
+      - storing_pg_data:/var/lib/postgresql/data
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -h localhost -U file-storing-db -d file-storing-db" ]
       interval: 5s
@@ -27,6 +29,8 @@ services:
     environment:
       CONNECTIONSTRINGS__PostgreSQL: Host=storing-postgres;Database=file-storing-db;Username=file-storing-db;Password=file-storing-db-pass
       ASPNETCORE_ENVIRONMENT: Development
+    volumes:
+      - file_storage:/app/storage
       
   analysis-postgres:
     image: postgres:13
@@ -36,6 +40,8 @@ services:
       POSTGRES_PASSWORD: file-analysis-db-pass
       POSTGRES_DB: file-analysis-db
       POSTGRES_USER: file-analysis-db
+    volumes:
+      - analysis_pg_data:/var/lib/postgresql/data
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -h localhost -U file-analysis-db -d file-analysis-db" ]
       interval: 5s
@@ -57,6 +63,8 @@ services:
       CONNECTIONSTRINGS__PostgreSQL: Host=analysis-postgres;Database=file-analysis-db;Username=file-analysis-db;Password=file-analysis-db-pass
       FILESTORINGSERVER__URL: http://file-storing-service:8080
       ASPNETCORE_ENVIRONMENT: Development
+    volumes:
+      - wordclouds:/app/WordClouds
   
   gateway:
     build:
@@ -69,3 +77,9 @@ services:
       - file-analysis-service
     environment:
       ASPNETCORE_ENVIRONMENT: Development
+      
+volumes:
+  storing_pg_data:
+  analysis_pg_data:
+  file_storage:
+  wordclouds:
