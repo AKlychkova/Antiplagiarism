@@ -41,12 +41,21 @@ public static class ServiceCollectionExtensions
 
             var httpClient = new HttpClient
             {
-                BaseAddress = new Uri(storingServerUrl)
+                BaseAddress = new Uri(storingServerUrl),
+                Timeout = TimeSpan.FromSeconds(15)
             };
 
             return new FileStoringServiceConnector(httpClient);
         });
-        services.AddSingleton<IWordCloudApiConnector>(new WordCloudApiConnector(new HttpClient()));
+        services.AddSingleton<IWordCloudApiConnector>( _ =>
+        {
+            var httpClient = new HttpClient
+            {
+                Timeout = TimeSpan.FromSeconds(15)
+            };
+            return new WordCloudApiConnector(httpClient);
+        });
+        
         services.AddSingleton<ILocalStorageService, LocalStorageService>();
         services.AddSingleton<IHashService, HashService>();
 
