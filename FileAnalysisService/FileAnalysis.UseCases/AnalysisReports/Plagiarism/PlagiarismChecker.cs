@@ -4,7 +4,6 @@ using FileAnalysis.UseCases.Hashes;
 namespace FileAnalysis.UseCases.AnalysisReports.Plagiarism;
 
 public class PlagiarismChecker(
-    IHashService hashService,
     IAnalysisReportRepository reportRepository) : IPlagiarismChecker
 {
     public async Task<bool> CheckAsync(Hash fileHash)
