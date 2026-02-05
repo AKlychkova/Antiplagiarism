@@ -51,4 +51,6 @@ public sealed class Hash : IEquatable<Hash>, IEquatable<string>
             return hash;
         }   
     }
+    
+    public static Hash Empty => new Hash(new byte[32]);
 }
