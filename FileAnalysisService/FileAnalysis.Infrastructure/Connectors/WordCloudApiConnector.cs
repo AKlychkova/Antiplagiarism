@@ -3,6 +3,8 @@ using FileAnalysis.UseCases.WordClouds;
 
 namespace FileAnalysis.Infrastructure.Connectors;
 
+public record WordCloudRequest(string Text, string Format, int Width, int Height);
+
 public class WordCloudApiConnector : IWordCloudApiConnector
 {
     private readonly HttpClient _httpClient;
@@ -20,13 +22,12 @@ public class WordCloudApiConnector : IWordCloudApiConnector
         {
             text = await reader.ReadToEndAsync();
         }
-        var request = new
-        {
-            format = "png",
-            width = 1000,
-            height = 1000,
-            text = text
-        };
+        var request = new WordCloudRequest(
+            Format: "png",
+            Width: 1000,
+            Height: 1000,
+            Text: text
+        );
         
         var response = await _httpClient.PostAsJsonAsync(Uri, request);
         response.EnsureSuccessStatusCode();
