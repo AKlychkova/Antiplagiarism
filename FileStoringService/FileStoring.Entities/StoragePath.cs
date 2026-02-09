@@ -3,33 +3,40 @@ namespace FileStoring.Entities;
 public sealed class StoragePath : IEquatable<StoragePath>
 {
     public IReadOnlyList<string> Segments { get; }
-    
+    private static readonly char[] InvalidPathChars = Path.GetInvalidPathChars();
+
     public StoragePath(IReadOnlyCollection<string> segments)
     {
-        if (segments is null || segments.Count == 0)
+        if (segments.Count == 0)
+        {
             throw new ArgumentException("Path must contain at least one segment");
+        }
 
         Segments = segments.Select(ValidateSegment).ToList();
     }
 
-    public StoragePath(params string[] segments) : this(segments.ToList()) { }
+    public StoragePath(params string[] segments) : this(segments.ToList())
+    {
+    }
 
     private static string ValidateSegment(string segment)
     {
         segment = segment.Trim();
-        
-        if (string.IsNullOrWhiteSpace(segment))
+
+        if (string.IsNullOrEmpty(segment))
             throw new ArgumentException("Path segment cannot be empty");
 
-        if (segment.Contains('/') || segment.Contains('\\'))
-            throw new ArgumentException("Segment must not contain separators");
-
-        if (segment is "." or "..")
-            throw new ArgumentException("Invalid path segment");
+        foreach (char c in segment)
+        {
+            if (InvalidPathChars.Contains(c))
+            {
+                throw new ArgumentException($"Segment {segment} must not contain {c}");
+            }
+        }
 
         return segment;
     }
-    
+
     public bool Equals(StoragePath? other) => other is not null && Segments.SequenceEqual(other.Segments);
 
     public override bool Equals(object? obj) => Equals(obj as StoragePath);
