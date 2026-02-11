@@ -1,0 +1,69 @@
+@startuml
+title Получение облака слов
+
+actor User
+participant "API Gateway" as API
+participant "File Analysis Service" as FAS
+database "PostgreSQL\n(Analysis DB)" as DB1
+participant "Files Storing Service" as FSS
+database "PostgreSQL\n(Files Metadata DB)" as DB2
+participant "File Storage (Files)" as FSF
+participant "File Storage (Word Cloud Images)" as FSWC
+participant "Word Cloud API" as WCAPI
+
+
+
+activate User
+User -> API : 1. Запрос облака слов по id файла
+activate API
+
+API -> FAS : 2. Перенаправление запроса (fileId)
+activate FAS
+
+FAS -> DB1 : 3. Проверка существующего результата (fileId)
+activate DB1
+
+alt Результат найден
+    DB1 --> FAS : 3.1 location картинки
+    deactivate DB1
+    FAS -> FSWC : 4. Получение картинки по location
+    activate FSWC
+    FSWC --> FAS : 4.1 Картинка облака слов
+    deactivate FSWC
+
+else Результата нет
+    FAS -> FSS : 5. Запрос файла (fileId)
+    activate FSS
+    FSS -> DB2 : 6. Получить location по fileId
+    activate DB2
+    DB2 --> FSS : 6.1 location
+    deactivate DB2
+    FSS -> FSF : 7. Получить файл по location
+    activate FSF
+    FSF --> FSS : 7.1 Содержимое файла
+    deactivate FSF
+    FSS --> FAS : 8. Содержимое файла
+    deactivate FSS
+
+    FAS -> WCAPI : 9. Получение картинки (содержимое файла)
+    activate WCAPI
+    WCAPI --> FAS : 9.1 Картинка облака слов
+    deactivate WCAPI
+    
+    FAS -> FSWC : 10 Сохранить картинку
+    activate FSWC
+    FSWC --> FAS
+    deactivate FSWC
+    
+    FAS -> DB1 : 11. Сохранить location картинки
+    activate DB1
+    DB1 --> FAS
+    deactivate DB1
+end
+
+FAS --> API : 12. Картинка облака слов
+deactivate FAS
+API --> User : 13. Картинка облака слов
+deactivate API
+
+@enduml

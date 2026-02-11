@@ -1,0 +1,33 @@
+@startuml
+title Загрузка файла
+
+actor User
+participant "API Gateway" as API
+participant "Files Storing Service" as FSS
+database "PostgreSQL\n(Files Metadata DB)" as DB
+participant "File Storage" as FS
+
+activate User
+User -> API : 1. Загрузить файл
+activate API
+
+API -> FSS : 2. Перенаправление запроса
+activate FSS
+
+FSS -> DB : 3. Сохранение метаданных файла
+activate DB
+DB --> FSS : 3.1 id файла
+deactivate DB
+
+FSS -> FS : 4. Сохранение файла
+activate FS
+FS --> FSS
+deactivate FS
+
+FSS --> API : 5. id файла
+deactivate FSS
+
+API --> User : 6. id файла
+deactivate API
+
+@enduml

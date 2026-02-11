@@ -1,0 +1,33 @@
+@startuml
+title Получение файла
+
+actor User
+participant "API Gateway" as API
+participant "Files Storing Service" as FSS
+database "PostgreSQL\n(Files Metadata DB)" as DB
+participant "File Storage" as FS
+
+activate User
+User -> API : 1. Запрос файла по id
+activate API
+
+API -> FSS : 2. Перенаправление запроса (id)
+activate FSS
+
+FSS -> DB : 3. Получение location по id
+activate DB
+DB --> FSS : 3.1 location файла
+deactivate DB
+
+FSS -> FS : 4. Получение содержимого файла по location
+activate FS
+FS --> FSS : 4.1 Содержимое файла
+deactivate FS
+
+FSS --> API : 5. Файл
+deactivate FSS
+
+API --> User : 6. Файл
+deactivate API
+
+@enduml

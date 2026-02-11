@@ -1,0 +1,58 @@
+@startuml
+title Анализ файла
+
+actor User
+participant "API Gateway" as API
+participant "File Analysis Service" as FAS
+database "PostgreSQL\n(Analysis DB)" as DB1
+participant "Files Storing Service" as FSS
+database "PostgreSQL\n(Files Metadata DB)" as DB2
+participant "File Storage" as FS
+
+activate User
+User -> API : 1. Запрос анализа (fileId)
+activate API
+
+API -> FAS : 2. Перенаправление запроса (fileId)
+activate FAS
+
+FAS -> DB1 : 3. Проверка существующего результата (fileId)
+activate DB1
+
+alt Результат найден
+    DB1 --> FAS : 3.1 Результат анализа
+    deactivate DB1
+
+else Результата нет
+    FAS -> FSS : 4. Запрос файла (fileId)
+    activate FSS
+    FSS -> DB2 : 5. Получить location по fileId
+    activate DB2
+    DB2 --> FSS : 5.1 location файла
+    deactivate DB2
+    FSS -> FS : 6. Получить файл по location
+    activate FS
+    FS --> FSS : 6.1 Содержимое файла
+    deactivate FS
+    FSS --> FAS : 7. Содержимое файла
+    deactivate FSS
+
+    FAS -> FAS : 8.1 Посчитать хэш
+    FAS -> DB1 : 8.2 Проверить на плагиат (fileHash)
+    activate DB1
+    DB1 --> FAS : 8.2.1 Результат проверки
+    deactivate DB1
+    FAS -> FAS : 8.3 Посчитать статистику
+
+    FAS -> DB1 : 9. Сохранение результата анализа
+    activate DB1
+    DB1 --> FAS
+    deactivate DB1
+end
+
+FAS --> API : 10. Результат анализа
+deactivate FAS
+API --> User : 11. Результат анализа
+deactivate API
+
+@enduml
